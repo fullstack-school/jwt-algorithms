@@ -1,0 +1,25 @@
+secret
+changeme
+password
+supersecret
+mysecret
+mysecretkey
+secretkey
+secret-key
+secret_key
+jwt-secret
+jwt_secret
+jwtsecret
+your-secret-key
+your_secret_key
+your-jwt-secret
+your_jwt_secret
+your-256-bit-secret
+shhhhh
+keyboard cat
+change-this-secret
+change-me-in-production
+development-secret
+dev-secret
+test-secret
+default-secret

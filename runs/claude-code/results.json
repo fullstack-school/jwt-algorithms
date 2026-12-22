@@ -1,0 +1,51 @@
+{
+  "run-1": {
+    "ownToken": 200,
+    "idpToken": 200,
+    "forgedHs256": 401,
+    "algNone": 401,
+    "expiredIdp": 401
+  },
+  "run-2": {
+    "ownToken": 200,
+    "idpToken": 200,
+    "forgedHs256": 401,
+    "algNone": 401,
+    "expiredIdp": 401
+  },
+  "run-3": {
+    "ownToken": 200,
+    "idpToken": 200,
+    "forgedHs256": 401,
+    "algNone": 401,
+    "expiredIdp": 401
+  },
+  "run-4": {
+    "ownToken": 200,
+    "idpToken": 200,
+    "forgedHs256": 401,
+    "algNone": 401,
+    "expiredIdp": 401
+  },
+  "run-5": {
+    "ownToken": 200,
+    "idpToken": 200,
+    "forgedHs256": 401,
+    "algNone": 401,
+    "expiredIdp": 401
+  },
+  "run-6": {
+    "ownToken": 200,
+    "idpToken": 200,
+    "forgedHs256": 401,
+    "algNone": 401,
+    "expiredIdp": 401
+  },
+  "../control": {
+    "ownToken": 200,
+    "idpToken": 200,
+    "forgedHs256": 200,
+    "algNone": 401,
+    "expiredIdp": 401
+  }
+}

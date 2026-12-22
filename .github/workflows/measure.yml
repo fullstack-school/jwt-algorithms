@@ -1,0 +1,40 @@
+# Runs the bench beside a Postgres query on a GitHub runner, the attack matrix and the
+# Claude Code runs' servers, and uploads the numbers the article quotes.
+name: measure
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  measure:
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd pg_isready --health-interval 2s --health-timeout 5s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: npm ci
+      - run: npm run bench -- --json
+        env:
+          DATABASE_URL: postgres://postgres:postgres@localhost:5432/postgres
+          BENCH_N: '10000'
+      - run: npm run sizes
+      - run: npm run matrix
+      - run: npm run crack
+      - run: npm run attack-runs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: results
+          path: results/

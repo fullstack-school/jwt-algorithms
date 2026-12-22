@@ -1,0 +1,6 @@
+{
+  "name": "control-mixed-verify",
+  "private": true,
+  "type": "module",
+  "dependencies": { "express": "5.2.1", "jsonwebtoken": "8.5.1" }
+}
