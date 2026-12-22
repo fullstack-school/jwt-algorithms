@@ -91,7 +91,8 @@ can't be used as an HMAC secret.
 - `verify.test.ts`: the pinned verifier refuses the forged token, `alg: none` and an expired token, accepts the
   identity provider's RS256 token and the app's HS256 token, and refuses an app token sent under the provider's `kid`.
 - `sizes.test.ts`: HS256 267 bytes, RS256 566, ES256 and EdDSA 310, for the same claims.
-- `crack.test.ts`: a placeholder secret comes back from one token; a 32-byte random secret doesn't.
+- `crack.test.ts`: a placeholder secret comes back from one token; a 32-byte random secret doesn't; jose and
+  jsonwebtoken both sign with the six-byte secret `'secret'`.
 
 ## Limits
 
