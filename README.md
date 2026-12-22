@@ -21,9 +21,10 @@ this repo's pinnedVerifier                                   ACCEPTED    | rejec
 The numbers below come from the `measure` workflow on a GitHub `ubuntu-24.04` runner. The article,
 [RS256 vs HS256 vs ES256 for your JWTs, timed in Node](https://fullstack.school/rs256-vs-hs256/), has the full table.
 
-- Through jose, verifying an HS256 token and an RS256 token cost about the same: jose's own work outweighs the
-  signature math. Through jsonwebtoken and raw `node:crypto` the gap shows, and every verify stays far under
-  one Postgres query on the same runner.
+- Through jose, verifying an RS256 token took 38.5 µs at p50 and an HS256 token 29.4 µs: 1.3x, because jose's
+  own work outweighs the signature math. jsonwebtoken showed 3.7x (19.5 against 5.2 µs) and raw `node:crypto`
+  8.6x (15.5 against 1.8 µs). One Postgres `SELECT` on the same runner took 96.1 µs.
+- Signing is where RS256 costs more: 235.7 µs through jose against 31.7 µs for HS256 and 43.2 µs for ES256.
 - An RS256 token is 566 bytes for the claims an access token carries; HS256 is 267, ES256 and EdDSA 310.
 - The forged HS256 token, made from nothing but the identity provider's public key, gets through jsonwebtoken
   8.5.1 when one key lookup serves both algorithms, and through a hand-rolled verify. jsonwebtoken 9 and jose

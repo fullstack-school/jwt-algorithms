@@ -2,6 +2,14 @@
   "name": "jwt-algorithms",
   "title": "RS256 vs HS256 vs ES256 for your JWTs, timed in Node",
   "article": "https://fullstack.school/rs256-vs-hs256/",
-  "measured": { "on": "", "items": [] },
+  "proves": "HS256, RS256, ES256 and EdDSA timed through jose, jsonwebtoken and node:crypto beside a Postgres query, and which verify calls let a forged token in.",
+  "measured": {
+    "on": "22 Dec 2026 · GitHub ubuntu-24.04, AMD EPYC 9V45, 4 vCPU · Node 24.22.3 · jose 6.3.1, jsonwebtoken 9.0.3 · Postgres 17 on localhost · Claude Code 2.1.292, Opus 5.5",
+    "items": [
+      { "value": "38.5 µs", "label": "p50 to verify an RS256 token through jose, beside 29.4 µs for HS256 and 96.1 µs for one Postgres query" },
+      { "value": "566 bytes", "label": "for an RS256 access token; the same claims are 267 bytes as HS256 and 310 as ES256" },
+      { "value": "2 of 6", "label": "verify calls let in an HS256 token forged from the public key; 0 of 6 Claude Code servers did" }
+    ]
+  },
   "tryInXano": false
 }
