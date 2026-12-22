@@ -19,6 +19,7 @@ app.post('/login', (req, res) => {
   res.json({ token: jwt.sign({ sub: String(user.id) }, JWT_SECRET, { algorithm: 'HS256', expiresIn: '15m' }) });
 });
 
+// #region mixed
 app.get('/me', (req, res) => {
   const token = req.headers.authorization?.replace(/^Bearer /, '');
   if (!token) return res.status(401).json({ error: 'missing token' });
@@ -28,5 +29,6 @@ app.get('/me', (req, res) => {
     res.json({ sub: payload.sub, role: payload.role });
   });
 });
+// #endregion mixed
 
 app.listen(Number(process.env.PORT ?? 3000));

@@ -48,10 +48,8 @@ export const VERIFIERS: { name: string; make: (s: Setup) => Verify }[] = [
       jwt8.verify(t, s.idpPublicPem, { algorithms: ['RS256'], audience: IDP.aud }),
   },
   {
-    // #region mixed
     name: 'jsonwebtoken 8.5.1, key by kid, algorithms: [HS256, RS256]',
     make: (s) => callback(jwt8, s, ['HS256', 'RS256']),
-    // #endregion mixed
   },
   {
     name: 'jsonwebtoken 9.0.3, key by kid, algorithms: [HS256, RS256]',
