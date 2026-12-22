@@ -20,11 +20,11 @@
     "attack-runs": "node src/attack-runs.ts"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.10",
+    "@biomejs/biome": "2.6.11",
     "@types/jsonwebtoken": "9.0.10",
-    "@types/node": "24.19.4",
+    "@types/node": "24.19.5",
     "@types/pg": "8.23.1",
-    "typescript": "7.0.2"
+    "typescript": "7.1.2"
   },
   "dependencies": {
     "jose": "6.3.1",
